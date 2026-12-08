@@ -24,16 +24,19 @@ const CATEGORIES = [
   { key: "w_sets", section: "women", title: "Комплекты", tag: "комплекты", alt: ["комплект", "женскиекомплекты", "наборы"] },
   { key: "w_leggings", section: "women", title: "Лосины и панталоны", tag: "лосины", alt: ["панталоны", "леггинсы"] },
   { key: "w_thermo", section: "women", title: "Термобельё", tag: "терможенское" },
+  { key: "w_slippers", section: "women", title: "Тапочки и носки", tag: "женскиетапочки", alt: ["тапочки", "тапки", "носки", "женскиеноски", "следки"] },
   { key: "m_briefs", section: "men", title: "Трусы", tag: "мужскиетрусы" },
   { key: "m_tops", section: "men", title: "Майки", tag: "мужскиемайки" },
   { key: "m_tshirts", section: "men", title: "Футболки", tag: "мужскиефутболки" },
   { key: "m_thermo", section: "men", title: "Термобельё", tag: "термомужское" },
+  { key: "m_slippers", section: "men", title: "Тапочки и носки", tag: "мужскиетапочки", alt: ["мужскиеноски"] },
   { key: "k_girls_panties", section: "kids", title: "Трусы для девочек", tag: "трусыдевочкам" },
   { key: "k_boys_panties", section: "kids", title: "Трусы для мальчиков", tag: "трусымальчикам" },
   { key: "k_girls_tops", section: "kids", title: "Майки для девочек", tag: "майкидевочкам" },
   { key: "k_boys_tops", section: "kids", title: "Майки для мальчиков", tag: "майкимальчикам" },
   { key: "k_girls_croptops", section: "kids", title: "Топы для девочек", tag: "топыдевочкам", alt: ["топдевочкам"] },
-  { key: "k_thermo", section: "kids", title: "Термобельё", tag: "термодетское" }
+  { key: "k_thermo", section: "kids", title: "Термобельё", tag: "термодетское" },
+  { key: "k_slippers", section: "kids", title: "Тапочки и носки", tag: "детскиетапочки", alt: ["детскиеноски"] }
 ];
 
 const BY_KEY = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
@@ -55,6 +58,7 @@ function detect(hashtags, text) {
   const kid = /детск|девоч|мальч/.test(t);
   const girl = /девоч/.test(t);
   const men = /мужск/.test(t);
+  if (/тапоч|тапк|шлепан|носк|следк/.test(t)) return kid ? "k_slippers" : men ? "m_slippers" : "w_slippers";
   if (/термо/.test(t)) return kid ? "k_thermo" : men ? "m_thermo" : /женск/.test(t) ? "w_thermo" : null;
   if (/пижам/.test(t)) return "w_pajamas";
   if (/лосин|панталон|леггин|легинс/.test(t) && !kid && !men) return "w_leggings";
