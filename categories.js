@@ -36,6 +36,7 @@ const CATEGORIES = [
   { key: "k_boys_tops", section: "kids", title: "Майки для мальчиков", tag: "майкимальчикам" },
   { key: "k_girls_croptops", section: "kids", title: "Топы для девочек", tag: "топыдевочкам", alt: ["топдевочкам"] },
   { key: "k_thermo", section: "kids", title: "Термобельё", tag: "термодетское" },
+  { key: "k_longjohns", section: "kids", title: "Подштанники", tag: "подштанникидетские", alt: ["детскиеподштанники"] },
   { key: "k_slippers", section: "kids", title: "Тапочки и носки", tag: "детскиетапочки", alt: ["детскиеноски"] }
 ];
 
@@ -58,6 +59,7 @@ function detect(hashtags, text) {
   const kid = /детск|девоч|мальч/.test(t);
   const girl = /девоч/.test(t);
   const men = /мужск/.test(t);
+  if (/подштан|кальсон/.test(t) && kid) return "k_longjohns";
   if (/тапоч|тапк|шлепан|носк|следк/.test(t)) return kid ? "k_slippers" : men ? "m_slippers" : "w_slippers";
   if (/термо/.test(t)) return kid ? "k_thermo" : men ? "m_thermo" : /женск/.test(t) ? "w_thermo" : null;
   if (/пижам/.test(t)) return "w_pajamas";
